@@ -16,6 +16,9 @@
     <div class="nav-monogram">SI</div>
     <span class="nav-name">Mohammad Shafiqul Islam</span>
   </a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+  </button>
   <div class="nav-links">
     <a href="#practice">Practice</a>
     <a href="#research">Research</a>
@@ -24,6 +27,28 @@
     <a href="#education">Education</a>
   </div>
 </nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="mobile-menu" hidden>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <div class="mobile-menu-brand">
+        <div class="nav-monogram">SI</div>
+        <span class="nav-name">Mohammad Shafiqul Islam</span>
+      </div>
+      <button class="mobile-menu-close" type="button" aria-label="Close menu">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="mobile-menu-links">
+      <a href="#practice">Practice</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#career">Career</a>
+      <a href="#education">Education</a>
+    </div>
+  </div>
+</div>
 
 <!-- ── HERO ── -->
 <header>
@@ -389,6 +414,49 @@ const io = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.09 });
 document.querySelectorAll('.reveal, .stagger').forEach(el => io.observe(el));
+
+/* Mobile nav */
+const mobileMenu = document.getElementById('mobile-menu');
+const navToggle = document.querySelector('.nav-toggle');
+const menuClose = document.querySelector('.mobile-menu-close');
+const menuLinks = document.querySelectorAll('.mobile-menu-links a');
+
+const openMenu = () => {
+  if (!mobileMenu || !navToggle) return;
+  mobileMenu.hidden = false;
+  document.body.classList.add('menu-open');
+  navToggle.setAttribute('aria-expanded', 'true');
+  navToggle.setAttribute('aria-label', 'Close menu');
+  const firstLink = mobileMenu.querySelector('.mobile-menu-links a');
+  if (firstLink) firstLink.focus({ preventScroll: true });
+};
+
+const closeMenu = () => {
+  if (!mobileMenu || !navToggle) return;
+  mobileMenu.hidden = true;
+  document.body.classList.remove('menu-open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', 'Open menu');
+  navToggle.focus({ preventScroll: true });
+};
+
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    if (!mobileMenu) return;
+    if (mobileMenu.hidden) openMenu();
+    else closeMenu();
+  });
+}
+if (menuClose) menuClose.addEventListener('click', closeMenu);
+if (mobileMenu) {
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target === mobileMenu) closeMenu();
+  });
+}
+menuLinks.forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) closeMenu();
+});
 </script>
 </body>
 </html>

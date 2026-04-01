@@ -128,6 +128,7 @@ nav {
   place-items: start end;
   padding: 12px;
 }
+.mobile-menu[hidden] { display: none !important; }
 .mobile-menu-panel {
   width: min(420px, 92vw);
   max-height: calc(100dvh - 24px);
